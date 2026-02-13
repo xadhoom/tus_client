@@ -1,7 +1,7 @@
 defmodule TusClient.PatchTest do
   @moduledoc false
   use ExUnit.Case, async: true
-  use Plug.Test
+  import Plug.Conn
 
   alias TusClient.Patch
 

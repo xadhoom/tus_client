@@ -1,7 +1,7 @@
 defmodule TusClient.PostTest do
   @moduledoc false
   use ExUnit.Case, async: true
-  use Plug.Test
+  import Plug.Conn
 
   alias TusClient.Post
 
@@ -60,9 +60,7 @@ defmodule TusClient.PostTest do
     end)
 
     assert {:ok, %{location: endpoint_url(bypass.port) <> "/foofile"}} ==
-             Post.request(endpoint_url(bypass.port), path, [],
-               follow_redirect: true
-             )
+             Post.request(endpoint_url(bypass.port), path, [], follow_redirect: true)
   end
 
   test "request/1 with metadata", %{bypass: bypass, tmp_file: path} do

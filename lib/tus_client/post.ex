@@ -103,7 +103,7 @@ defmodule TusClient.Post do
           true
 
         false ->
-          Logger.warn("Discarding invalid key #{k}")
+          Logger.warning("Discarding invalid key #{k}")
           false
       end
     end)
@@ -111,12 +111,10 @@ defmodule TusClient.Post do
   end
 
   defp encode_metadata(md) do
-    md
-    |> Enum.map(fn {k, v} ->
-      value = v |> to_string |> Base.encode64()
+    Enum.map_join(md, ",", fn {k, v} ->
+      value = v |> to_string() |> Base.encode64()
       "#{k} #{value}"
     end)
-    |> Enum.join(",")
   end
 
   defp add_custom_headers(hdrs1, hdrs2) do
