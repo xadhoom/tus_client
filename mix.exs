@@ -5,8 +5,8 @@ defmodule TusClient.MixProject do
   def project do
     [
       app: :tus_client,
-      version: "0.1.1",
-      elixir: "~> 1.10",
+      version: "0.2.0",
+      elixir: "~> 1.14",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       test_coverage: [tool: ExCoveralls],
@@ -29,12 +29,12 @@ defmodule TusClient.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:httpoison, "~> 1.8"},
+      {:httpoison, "~> 2.0"},
       # development stuff,
-      {:bypass, "~> 2.1.0-rc.0", only: :test},
-      {:excoveralls, "~> 0.13", only: :test, runtime: false},
-      {:dialyxir, "~> 1.0", only: [:dev, :test], runtime: false},
-      {:credo, "~> 1.5", only: [:dev, :test], runtime: false}
+      {:bypass, "~> 2.1", only: :test},
+      {:excoveralls, "~> 0.18", only: :test, runtime: false},
+      {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false}
     ]
   end
 end

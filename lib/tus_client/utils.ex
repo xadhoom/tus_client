@@ -38,7 +38,7 @@ defmodule TusClient.Utils do
     rereq_fn.(new_loc)
   end
 
-  # TODO remove this when https://github.com/edgurgel/httpoison/issues/453 is fixed
+  # Workaround for HTTPoison.MaybeRedirect not always providing redirect_url
   def maybe_follow_redirect(
         {:ok, %HTTPoison.MaybeRedirect{headers: headers}} = resp,
         parse_fn,

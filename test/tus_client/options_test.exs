@@ -1,7 +1,7 @@
 defmodule TusClient.OptionsTest do
   @moduledoc false
   use ExUnit.Case, async: true
-  use Plug.Test
+  import Plug.Conn
 
   alias TusClient.Options
 
@@ -99,9 +99,7 @@ defmodule TusClient.OptionsTest do
     end)
 
     assert {:ok, %{max_size: 1234, extensions: ["creation", "expiration"]}} =
-             Options.request(endpoint_url(bypass.port), [],
-               follow_redirect: true
-             )
+             Options.request(endpoint_url(bypass.port), [], follow_redirect: true)
   end
 
   defp endpoint_url(port), do: "http://localhost:#{port}/files"

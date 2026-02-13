@@ -69,7 +69,7 @@ defmodule TusClient.Options do
         :ok
 
       v ->
-        Logger.warn("Unsupported server version #{v}")
+        Logger.warning("Unsupported server version #{v}")
         {:error, :not_supported}
     end
   end
